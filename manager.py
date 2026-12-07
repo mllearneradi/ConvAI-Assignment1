@@ -96,15 +96,17 @@ def process_message(message, state):
     res_intent = resp.get("intent")
     if intent == 'book_test' and ( allEntitiesPresent(entities) or state.get('missing_fields') ):
         intent = state.get('intent')
-    if res_intent == 'lookup' and intent == 'book_test':
+    elif res_intent == 'lookup' and intent == 'book_test':
         intent = res_intent
-    if res_intent and intent == '':
+    elif res_intent and intent == '':
         intent = res_intent
-    if res_intent == 'reschedule' and intent == 'book_test':
+    elif res_intent == 'reschedule' and intent == 'book_test':
         intent = res_intent
-    intent = res_intent
+    else:
+        intent = res_intent
+    print("Intent: ", intent)
     state['intent']=intent
- 
+    
 
     # Check required fields
     if intent in ['prepare']:
@@ -187,6 +189,15 @@ def process_message(message, state):
                         state["question"] = question
                         state['response'] = state["question"]
                         return state
+                tname = entities.get('test_name')
+                if tname:
+                    if not service.checkIfTestExists(tname):
+                        question = "Please enter correct test name. Which test would you like to book ?"
+                        state["question"] = question
+                        state['response'] = state["question"]
+                        state['intent'] = 'book_test'
+                        entities['test_name'] = None
+                        return state
                 confirm_booking = (f"Your Booking is as follows: \n"
                 f"\n Test Name: {entities['test_name']}"
                 f"\n Date:  {entities['date']}"
@@ -198,6 +209,7 @@ def process_message(message, state):
                 state['intent'] = None
                 return state
     if intent in ["reschedule"]:
+        entities['date'] = None
         missing_fields = checkRequiredFields(
                     intent,
                     entities
@@ -296,13 +308,12 @@ def process_message(message, state):
         booking["patient_name"] = ent["patient_name"]
         booking['test_name'] = ent["test_name"]
         booking['date'] = ent['date']
-        booking['location'] = ent['date']
+        booking['location'] = ent['location']
         booking['booking_id'] = service.generate_booking_id()
         service.save_booking(booking)
         state["response"] = f"Your booking id is as follows : {booking['booking_id']}" 
         state["intent"] = ""
         state["question"] = ""
-        state["entities"] = {}
         return state
 
 def generate_entity_prompt(missing_fields):

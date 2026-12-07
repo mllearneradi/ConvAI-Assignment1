@@ -1,7 +1,32 @@
 [
- {"test_id":"T001","test_name":"Lipid Profile","category":"Blood Test", "preparations":""},
- {"test_id":"T002","test_name":"Complete Blood Count","category":"Blood Test", "preparations":""},
- {"test_id":"T003","test_name":"Thyroid Profile","category":"Blood Test", "preparations":""},
- {"test_id":"T004","test_name":"Chest X-Ray","category":"Imaging", "preparations":""},
- {"test_id":"T005","test_name":"Knee X-Ray","category":"Imaging", "preparations":""}
+  {
+    "test_id": "T001",
+    "test_name": "Lipid Profile",
+    "category": "Blood Test",
+    "preparations": "Fasting for 9-12 hours may be required, depending on your doctor's instructions. Plain water is generally allowed."
+  },
+  {
+    "test_id": "T002",
+    "test_name": "Complete Blood Count",
+    "category": "Blood Test",
+    "preparations": "No special preparation or fasting is usually required. Continue medications unless advised otherwise by your doctor."
+  },
+  {
+    "test_id": "T003",
+    "test_name": "Thyroid Profile",
+    "category": "Blood Test",
+    "preparations": "Fasting is generally not required. Inform the laboratory about thyroid medications and supplements, particularly biotin, as they may affect test results."
+  },
+  {
+    "test_id": "T004",
+    "test_name": "Chest X-Ray",
+    "category": "Imaging",
+    "preparations": "Wear comfortable clothing without metal objects. Remove jewellery and other metallic accessories before the X-ray. Inform the radiology staff if you are pregnant or might be pregnant."
+  },
+  {
+    "test_id": "T005",
+    "test_name": "Knee X-Ray",
+    "category": "Imaging",
+    "preparations": "No special preparation is usually required. Wear comfortable clothing and remove jewellery or metallic objects around the knee. Inform the radiology staff if you are pregnant or might be pregnant."
+  }
 ]

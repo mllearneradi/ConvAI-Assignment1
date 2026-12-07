@@ -6,6 +6,15 @@ class BookingService:
     def __init__(self, bookings_file: str = "bookings.json", tests_file: str = "tests.json"):
         self.bookings_file = bookings_file
         self.tests_file = tests_file
+
+    def checkIfTestExists(self, test_name):    
+            with open(self.tests_file, "r") as f:
+                tests = json.load(f)
+    
+            for test in tests:
+                if test["test_name"].upper() == test_name.upper():
+                    return True
+            return False
     
     def get_booking(self, bid):
 

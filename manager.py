@@ -47,6 +47,8 @@ Do not include explanations, Markdown or additional text. Dont invent new labels
 ENTITY_PROMPT = '''Extract only values explicitly stated in the latest message. 
                     Return JSON only with keys test_name,date,time,location,patient_name,phone,
                     booking_id. Use null when absent. 
+
+                    Booking id is alphanumeric.
                     
                     Dates: YYYY-MM-DD, times HH:MM (24-hour) or tomorrow. If user message contains tomorrow then only return next day's date. 
                     
@@ -131,7 +133,6 @@ def process_message(message, state):
             state["entities"] = entities
             if missing_fields:
                 if 'test_name' in missing_fields:
-                    print("Test name is missing")
                     question = "Which test would you like to check preparations for ?"
                     state["question"] = question
                     state['response'] = state["question"]
@@ -200,6 +201,7 @@ def process_message(message, state):
                         return state
                 confirm_booking = (f"Your Booking is as follows: \n"
                 f"\n Test Name: {entities['test_name']}"
+                f"\n Patient Name:  {entities['patient_name']}" 
                 f"\n Date:  {entities['date']}"
                 f"\n Location:  {entities['location']}"     
                 f"\n Can you confirm booking ? ( 'Yes' or 'No' )" )
@@ -209,6 +211,7 @@ def process_message(message, state):
                 state['intent'] = None
                 return state
     if intent in ["reschedule"]:
+        date = entities['date']
         entities['date'] = None
         missing_fields = checkRequiredFields(
                     intent,
@@ -232,7 +235,7 @@ def process_message(message, state):
             if missing_fields:
                 if 'date' in missing_fields:
                     question = (
-                    f"\n Current Booking Date : {entities['date']}" 
+                    f"\n Current Booking Date : {date}" 
                     f"\n Please enter new date in form yyyy-mm-dd")
                     state["question"] = question
                     state['response'] = state["question"]
@@ -241,7 +244,8 @@ def process_message(message, state):
                 confirm_booking = (f"Your Booking is as follows: \n"
                         f"\n Test Name: {entities['test_name']}"
                         f"\n Date:  {entities['date']}"
-                        f"\n Location:  {entities['location']}"     
+                        f"\n Location:  {entities['location']}"
+                        f"\n Patient Name:  {entities['patient_name']}"     
                         f"\n Can you confirm booking ? ( 'Yes' or 'No' )" )
                 state['response'] = confirm_booking
                 state['intent'] = None
@@ -268,11 +272,7 @@ def process_message(message, state):
                         missing_fields
                         )
             for key, value in extracted_entities.items():
-                                #print("Key : ", key)
-                                #print("Value : ", value)
                 if value and entities.get(key) != '':
-                    #print("Key : ", key)
-                    #print("Value : ", value)
                     entities[key] = value
             missing_fields = checkRequiredFields(
                                     intent,
@@ -280,6 +280,7 @@ def process_message(message, state):
                                 )
             state["missing_fields"] = missing_fields
             state["entities"] = entities
+            print(missing_fields)
             if missing_fields:
                 if 'booking_id' in missing_fields:  
                     question = "Can you provide booking id ? "

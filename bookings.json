@@ -1,0 +1,18 @@
+[
+    {
+        "booking_id": "LAB001",
+        "test_name": "Lipid Profile",
+        "date": "2026-12-10",
+        "time": "10:00",
+        "location": "Borivali West",
+        "patient_name": "Rahul"
+    },
+    {
+        "booking_id": "LAB002",
+        "test_name": "Complete Blood Count",
+        "date": "2026-12-11",
+        "time": "11:00",
+        "location": "Andheri West",
+        "patient_name": "Amit"
+    }
+]

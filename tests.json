@@ -1,0 +1,7 @@
+[
+ {"test_id":"T001","test_name":"Lipid Profile","category":"Blood Test", "preparations":""},
+ {"test_id":"T002","test_name":"Complete Blood Count","category":"Blood Test", "preparations":""},
+ {"test_id":"T003","test_name":"Thyroid Profile","category":"Blood Test", "preparations":""},
+ {"test_id":"T004","test_name":"Chest X-Ray","category":"Imaging", "preparations":""},
+ {"test_id":"T005","test_name":"Knee X-Ray","category":"Imaging", "preparations":""}
+]

@@ -1,11 +1,23 @@
+import os
+
 import streamlit as st
 
 import config
 from manager import process_message, new_state
 
 st.set_page_config(page_title="Group 144 Lab Booking Assistant", page_icon="🧪")
-st.title("🧪 Lab Test Booking Assistant")
-st.caption("Group 144 · Conversational AI Assignment 1 · Synthetic data and mock booking service")
+LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "bits_logo.png")
+DISCLAIMER = ("Disclaimer: this assistant is for educational purposes only (BITS Pilani WILP, Conversational AI "
+              "Assignment 1). It uses synthetic data and a mock booking service; no real appointments are made "
+              "and nothing here is medical advice.")
+
+title_col, logo_col = st.columns([3, 1])
+with title_col:
+    st.title("🧪 Lab Test Booking Assistant")
+    st.caption("Group 144 · Conversational AI Assignment 1 · Synthetic data and mock booking service")
+with logo_col:
+    if os.path.exists(LOGO):  # logo sits in the top-right corner of the page header
+        st.image(LOGO, width=220)
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -37,3 +49,5 @@ with st.sidebar:
     st.write(" · ".join(config.SUPPORTED_LOCATIONS))
     st.subheader("Collection slots")
     st.write("Hourly, %s to %s" % (config.SLOT_TIMES[0], config.SLOT_TIMES[-1]))
+
+st.caption(DISCLAIMER)

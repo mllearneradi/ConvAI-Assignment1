@@ -1,4 +1,6 @@
 --extra-index-url https://download.pytorch.org/whl/cpu
-streamlit
-transformers
-torch
+streamlit>=1.30
+# torch + transformers are only needed for the optional LLM intent fallback (the app runs without them)
+transformers>=4.40
+torch>=2.2
+pytest>=7.0

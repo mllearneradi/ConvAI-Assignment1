@@ -1,14 +1,23 @@
 
 import os, json, re
-from config import MODEL_NAME
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
+from pathlib import Path
 
 tokenizer = None
 model = None
 load_attempted = False
 
+
+
+BASE_DIR = Path(__file__).resolve().parent
+
+MODEL_NAME = str(
+    BASE_DIR / "models" / "Qwen2.5-0.5B-Instruct"
+)
+
 def load_local_model():
+    print(MODEL_NAME)
     global tokenizer, model, load_attempted
     if load_attempted:
         return

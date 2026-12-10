@@ -1,2 +1,2 @@
-MODEL_NAME = 'Qwen/Qwen2.5-0.5B-Instruct'
 USE_LOCAL_LLM = True
+GROUP144_LOCAL_FILES_ONLY = 1

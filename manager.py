@@ -170,7 +170,6 @@ def process_message(message, state):
                 state["entities"] = entities
                 if missing_fields:
                     if 'test_name' in missing_fields:
-                        print("Test name is missing")
                         question = "Which test would you like to book ?"
                         state["question"] = question
                         state['response'] = state["question"]
@@ -280,7 +279,6 @@ def process_message(message, state):
                                 )
             state["missing_fields"] = missing_fields
             state["entities"] = entities
-            print(missing_fields)
             if missing_fields:
                 if 'booking_id' in missing_fields:  
                     question = "Can you provide booking id ? "
@@ -303,7 +301,6 @@ def process_message(message, state):
                 return state
 
     if intent in ['confirm_yes']:
-        print("Confirmation Yes")
         ent = state.get('entities')
         booking = {}
         booking["patient_name"] = ent["patient_name"]

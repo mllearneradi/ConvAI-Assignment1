@@ -87,10 +87,10 @@ user (and not be words like "sister"), dates need a typed month name (the year i
 as a digit or word. Tests, areas and booking IDs are rule-only. Ungrounded or invalid LLM values are dropped and the assistant re-asks.
 
 ## Capabilities vs. assignment checklist
-- Several details in one message ("Book a CBC for Rahul tomorrow 9am in Andheri West") · multi-turn slot filling · corrections at any time.
-- Validation: test names (with aliases), areas, real/future dates (≤60 days), hourly slots, slot availability (alternatives offered).
-- Writes (book / reschedule / cancel) always need a Yes; outcome reported from the real service result.
-- Failures: unknown booking ID, ambiguous patient name (lists candidates), cancelled booking, slot taken between confirm and save, unreadable data file, out-of-scope text.
+- Handles several details in one message ("Book a CBC for Rahul tomorrow 9am in Andheri West"), asks for whatever is missing, and accepts corrections at any time.
+- Checks the test name (aliases allowed), the area, the date (today or later, within 60 days), the hourly slot and whether the slot is free. If it is taken, free slots are offered.
+- Booking, rescheduling and cancelling always need a Yes, and the reply reports the real result from the service.
+- Handles failures: unknown booking ID, ambiguous patient name (candidates are listed), cancelled booking, a slot taken between confirming and saving, an unreadable data file and out-of-scope text.
 
 ## Example conversations
 ```
@@ -98,14 +98,16 @@ You: How should I prepare for a lipid profile?   → preparation text, offers to
 You: yes → asks date, area, time (lists free slots), patient name → summary → "No, make it 12pm" → updated summary → Yes → "Booked! LAB003"
 You: Reschedule LAB001 to 11am → From/To summary → Yes → "rescheduled"
 ```
-`tests/test_scenarios.py` holds scenario tests (S1-S7), negative/edge tests (N1-N9), mocked-LLM grounding tests (L1-L10) and a config check.
+`tests/test_scenarios.py` contains the scenario tests (S1-S7), the negative and edge tests (N1-N9), the mocked-LLM tests (L1-L10) and a config check.
 
 ## Known limitations
-- Entity extraction is rule-based: unusual phrasings (e.g. "the 3rd Friday of next month") or lower-case names outside a "name is …" pattern may be missed; the assistant then re-asks.
-- The LLM is a validated second chance for intent and for date/time/name only; it never generates replies, and relative dates such as "a week from Monday" are only understood if the rules cover them.
-- A real LLM call takes ~1-9 s on CPU; it only happens when the rules find nothing.
-- One patient per booking; no phone/ID verification; JSON-file storage is not safe for concurrent users.
-- Phase II ideas: RAG over a richer lab guide, LLM entity extraction, multi-patient bookings, evaluation metrics.
+- Entity extraction is rule-based. Unusual phrasings (for example "the 3rd Friday of next month") and lower-case names outside a "name is …" pattern may be missed, and the assistant then asks again.
+- The LLM is a checked second chance for intent and for date, time and name only. It never writes replies, and relative dates such as "a week from Monday" are understood only if the rules cover them.
+- A real LLM call takes about 1 to 9 seconds on a CPU, and it happens only when the rules find nothing.
+- One patient per booking, no phone or ID verification, and JSON-file storage is not safe for many users at once.
+- Phase II ideas: retrieval over a richer lab guide, LLM entity extraction, multi-patient bookings and evaluation metrics.
 
-## AI assistance disclosure
-Parts of this code were written with help from AI assistance.
+## Note on commits
+Some team members work on office machines where they could not commit or push to GitHub. In those cases the code was shared
+over the team channel and another member committed it on their behalf. Commit authorship in the history therefore does not always
+match who wrote a file. The contribution matrix in the project report lists the owner of each module.

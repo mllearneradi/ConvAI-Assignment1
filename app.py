@@ -11,13 +11,8 @@ DISCLAIMER = ("Disclaimer: this assistant is for educational purposes only (BITS
               "Assignment 1). It uses synthetic data and a mock booking service; no real appointments are made "
               "and nothing here is medical advice.")
 
-title_col, logo_col = st.columns([3, 1])
-with title_col:
-    st.title("🧪 Lab Test Booking Assistant")
-    st.caption("Group 144 · Conversational AI Assignment 1 · Synthetic data and mock booking service")
-with logo_col:
-    if os.path.exists(LOGO):  # logo sits in the top-right corner of the page header
-        st.image(LOGO, width=220)
+st.title("🧪 Lab Test Booking Assistant")
+st.caption("Group 144 · Conversational AI Assignment 1 · Synthetic data and mock booking service")
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -39,14 +34,16 @@ if prompt := st.chat_input("Ask about test preparation, book, reschedule or look
     st.session_state.messages.append({"role": "assistant", "content": result["response"]})
 
 with st.sidebar:
+    if os.path.exists(LOGO):  # logo sits at the top of the sidebar, above the reset button
+        st.image(LOGO, width=200)
     if st.button("Reset conversation"):
         st.session_state.messages = []
         st.session_state.dialogue_state = new_state()
         st.rerun()
     st.subheader("Supported tests")
-    st.write(" · ".join(config.TEST_ALIASES))
+    st.markdown("\n".join("- " + t for t in config.TEST_ALIASES))
     st.subheader("Supported areas")
-    st.write(" · ".join(config.SUPPORTED_LOCATIONS))
+    st.markdown("\n".join("- " + a for a in config.SUPPORTED_LOCATIONS))
     st.subheader("Collection slots")
     st.write("Hourly, %s to %s" % (config.SLOT_TIMES[0], config.SLOT_TIMES[-1]))
 
